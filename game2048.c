@@ -72,6 +72,19 @@ int add_random_tile(int board[MAX_N][MAX_N], int n){
 		}
 	return 0;
 	}
+
+//makes every cell be equal to 0 in the board, then adds 2 random tiles using the add_random_tile function twice
+void init_board(int board[MAX_N][MAX_N],int n){
+	int i; int j;
+	for (i=0;i<n;i++){
+		for (j=0;j<n;j++){
+			board[i][j]=0;
+			}
+		}
+	add_random_tile(board,n);
+	add_random_tile(board,n);
+
+	}
 int main() {
 	int board[MAX_N][MAX_N] = {0};
 	int n=DEFAULT_N;
