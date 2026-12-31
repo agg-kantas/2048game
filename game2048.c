@@ -168,15 +168,12 @@ int main() {
 	}
 	printf("New score is: %d\n",score);
 	temporary_board_print(board,n); //check if the slide function worked
-	int r1[4] = {2, 0, 0, 2};
-	int r2[4] = {2, 2, 2, 0};
-	int r3[4] = {2, 2, 4, 4};
-	int r4[4] = {2, 4, 2, 0};
+	int r[4] = {2, 2, 4, 4};
 	int score2=0;
 
-	print_row(r2, 4);
-	score = slide_row_left(r2, 4);
-	print_row(r2, 4);
+	print_row(r, 4);
+	score = slide_row_left(r, 4);
+	print_row(r, 4);
 	printf("score: %d\n", score2);
 	return 0;
 }
