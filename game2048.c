@@ -100,32 +100,31 @@ int slide_row_left(int row[], int n){
  	int j;
  	int stop;
  	int sum;
-	for (i=1; i<n; i++){
+	for (i=1; i<n; i++){ //checks every cell starting from the second one since first cant slide left
 		stop=0;sum=0;
-		if (row[i]!=0){
+		if (row[i]!=0){ //checks if it isnt empty
 			j=i;
-			while (j>i-1 && stop!=1){
-				if (row[i]==row[j-1]){
-					sum=(row[i]+row[i-1]);
-					row[i-1]=sum;
+			while (j>0 && stop!=1){ //checks every cell left of current one
+				if (row[j]==row[j-1]){ //merges cells and adds the sum to score
+					sum=(row[j]+row[j-1]);
+					row[j-1]=sum;
 					score = score+sum;
-					row[i]=0;
+					row[j]=0;
 					stop=1;
 				}
-				else if (row[i-1]!=0){
+				else if (row[j-1]!=0){ //not mergeable
 					stop=1;
 				}
-				else if (row[i-1]==0){
-					row[i-1]=row[i];
-					row[i]=0;
+				else if (row[j-1]==0){ //slides left is there are empty cells
+					row[j-1]=row[j];
+					row[j]=0;
 				}
-			j--;
+				j--;
 			}
 		}
 	}
 	return score;
 }
-
 
 void temporary_board_print(int board[MAX_N][MAX_N], int n){
 	int i;
