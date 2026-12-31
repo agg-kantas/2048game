@@ -137,6 +137,17 @@ void temporary_board_print(int board[MAX_N][MAX_N], int n){
         }
 }
 
+//temp board check for hard edge cases
+static void print_row(const int *row, int n)
+{
+	int i;
+
+	for (i=0; i<n; i++) {
+		printf("%d ", row[i]);
+	}
+	printf("\n");
+}
+
 int main() {
 	int board[MAX_N][MAX_N] = {0};
 	int n=DEFAULT_N;
@@ -157,5 +168,15 @@ int main() {
 	}
 	printf("New score is: %d\n",score);
 	temporary_board_print(board,n); //check if the slide function worked
+	int r1[4] = {2, 0, 0, 2};
+	int r2[4] = {2, 2, 2, 0};
+	int r3[4] = {2, 2, 4, 4};
+	int r4[4] = {2, 4, 2, 0};
+	int score2=0;
+
+	print_row(r2, 4);
+	score = slide_row_left(r2, 4);
+	print_row(r2, 4);
+	printf("score: %d\n", score2);
 	return 0;
 }
