@@ -12,83 +12,126 @@
 
 //counts the empty tiles on the board by iterating over every single one and checking if they equal to 0
 int count_empty(int board[MAX_N][MAX_N], int n){
-	int sum=0; int i; int j;
+	int sum=0;
+	int i;
+	int j;
 	for (i=0; i<n; i++){
 		for (j=0; j<n; j++){
 			if (board[i][j] == 0){
 				sum++;
-					}
-				}
 			}
-	return sum;
+		}
 	}
+	return sum;
+}
 
 //stores the maximum value of any tile by iterating over them and comparing them to the previous set max value
 int max_tile(int board[MAX_N][MAX_N], int n){
-	int max=0; int i; int j;
+	int max=0;
+	int i;
+	int j;
 	for (i=0; i<n; i++){
 		for (j=0; j<n; j++){
 			if (board[i][j]>max){
 				max = board[i][j];
-					}
-				}
 			}
-	return max;
+		}
 	}
+	return max;
+}
 
 //copies every single tile from the source array to the destination array by iterating through each tile
 void copy_board(int dst[MAX_N][MAX_N], int src[MAX_N][MAX_N], int n){
-	int i; int j;
-	for (i=0;i<n;i++){
-		for (j=0;j<n;j++){
+	int i;
+	int j;
+	for (i=0; i<n; i++){
+		for (j=0; j<n; j++){
 			dst[i][j] = src[i][j];
-				}
-			}
 		}
+	}
+}
 
 //adds a random tile (either 2 or 4 depending on chance) to an empty spot on the board
 int add_random_tile(int board[MAX_N][MAX_N], int n){
-	int i; int j;
+	int i;
+	int j;
 	int empty = count_empty(board,n);
 	int tile = 2;
 	int value = rand() % 10; //digits 0-9, 10% chance for the value to be equal to 0
 	if (value==0){
 		tile = 4;
-		}
+	}
 	if (empty==0){
 		return 0;
-		}
+	}
 	int random_number = rand() % empty; //gets a random number from 0 to empty cells-1
 	for (i=0; i<n; i++){
-		for (j=0;j<n;j++){
+		for (j=0; j<n; j++){
 			if (board[i][j]==0){
 				if (random_number==0){ //if the board is empty and the random_number variable is equal to 0, then that is the cell that the tile is supposed to be placed on
-					board[i][j]=tile; 
+					board[i][j]=tile;
 					return 1;
-					}
-				random_number--; //else if the cell is empty but the random_number hasn't yet hit 0, we decrease it by 1 until we find the cell we're supposed to add a tile given by our random number
 				}
+				random_number--; //else if the cell is empty but the random_number hasn't yet hit 0, we decrease it by 1 until we find the cell we're supposed to add a tile given by our random number
 			}
 		}
-	return 0;
 	}
+	return 0;
+}
 
 //makes every cell be equal to 0 in the board, then adds 2 random tiles using the add_random_tile function twice
-void init_board(int board[MAX_N][MAX_N],int n){
-	int i; int j;
-	for (i=0;i<n;i++){
-		for (j=0;j<n;j++){
+void init_board(int board[MAX_N][MAX_N], int n){
+	int i;
+	int j;
+	for (i=0; i<n; i++){
+		for (j=0; j<n; j++){
 			board[i][j]=0;
+		}
+	}
+	add_random_tile(board,n);
+	add_random_tile(board,n);
+}
+
+
+//function that merges every cell on any given row by sliding towards the left and returns the points given
+int slide_row_left(int row[], int n){
+	int score = 0;
+ 	int i;
+ 	int j;
+ 	int stop;
+ 	int sum;
+	for (i=1; i<n; i++){
+		stop=0;sum=0;
+		if (row[i]!=0){
+			j=i;
+			while (j>i-1 && stop!=1){
+				if (row[i]==row[j-1]){
+					sum=(row[i]+row[i-1]);
+					row[i-1]=sum;
+					score = score+sum;
+					row[i]=0;
+					stop=1;
+				}
+				else if (row[i-1]!=0){
+					stop=1;
+				}
+				else if (row[i-1]==0){
+					row[i-1]=row[i];
+					row[i]=0;
+				}
+			j--;
 			}
 		}
-	add_random_tile(board,n);
-	add_random_tile(board,n);
-
 	}
+	return score;
+}
+
+
 int main() {
 	int board[MAX_N][MAX_N] = {0};
 	int n=DEFAULT_N;
 	srand(time(NULL));
+	init_board(board,n);
 	int random_tile = add_random_tile(board,n);
 	printf("The random tile that was added is: %d\n",random_tile);
 	int empty = count_empty(board,n);
@@ -96,6 +139,4 @@ int main() {
 	int max = max_tile(board,n);
 	printf("The maximum value of any cell in the board is: %d\n",max);
 	return 0;
-	}
-
-
+}
