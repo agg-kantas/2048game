@@ -127,6 +127,17 @@ int slide_row_left(int row[], int n){
 }
 
 
+void temporary_board_print(int board[MAX_N][MAX_N], int n){
+	int i;
+	int j;
+        for (i=0; i<n; i++){
+                for (j=0; j<n; j++){
+                        printf("%d ", board[i][j]);
+                }
+                printf("\n");
+        }
+}
+
 int main() {
 	int board[MAX_N][MAX_N] = {0};
 	int n=DEFAULT_N;
@@ -138,5 +149,14 @@ int main() {
 	printf("The sum of all empty cells are: %d\n",empty);
 	int max = max_tile(board,n);
 	printf("The maximum value of any cell in the board is: %d\n",max);
+	int i;
+	int score=0;
+	//temporary board check
+	temporary_board_print(board,n);
+	for (i=0; i<n; i++){
+		score = score+slide_row_left(board[i],n);
+	}
+	printf("New score is: %d\n",score);
+	temporary_board_print(board,n); //check if the slide function worked
 	return 0;
 }
