@@ -100,22 +100,25 @@ int slide_row_left(int row[], int n){
  	int j;
  	int stop;
  	int sum;
+	int merged=-1;
 	for (i=1; i<n; i++){ //checks every cell starting from the second one since first cant slide left
-		stop=0;sum=0;
+		stop=0;
+		sum=0;
 		if (row[i]!=0){ //checks if it isnt empty
 			j=i;
 			while (j>0 && stop!=1){ //checks every cell left of current one
-				if (row[j]==row[j-1]){ //merges cells and adds the sum to score
+				if (row[j]==row[j-1] && merged!=j-1){ //merges cells, adds a flag for merged cell and adds the sum to score
 					sum=(row[j]+row[j-1]);
 					row[j-1]=sum;
 					score = score+sum;
 					row[j]=0;
 					stop=1;
+					merged=j-1; //flags the newly merged cell
 				}
 				else if (row[j-1]!=0){ //not mergeable
 					stop=1;
 				}
-				else if (row[j-1]==0){ //slides left is there are empty cells
+				else if (row[j-1]==0){ //slides left if there are empty cells
 					row[j-1]=row[j];
 					row[j]=0;
 				}
@@ -135,17 +138,6 @@ void temporary_board_print(int board[MAX_N][MAX_N], int n){
                 }
                 printf("\n");
         }
-}
-
-//temp board check for hard edge cases
-static void print_row(const int *row, int n)
-{
-	int i;
-
-	for (i=0; i<n; i++) {
-		printf("%d ", row[i]);
-	}
-	printf("\n");
 }
 
 int main() {
@@ -168,12 +160,5 @@ int main() {
 	}
 	printf("New score is: %d\n",score);
 	temporary_board_print(board,n); //check if the slide function worked
-	int r[4] = {2, 2, 4, 4};
-	int score2=0;
-
-	print_row(r, 4);
-	score = slide_row_left(r, 4);
-	print_row(r, 4);
-	printf("score: %d\n", score2);
 	return 0;
 }
