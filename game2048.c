@@ -10,6 +10,7 @@
 #define UP 2
 #define DOWN 3
 
+
 //counts the empty tiles on the board by iterating over every single one and checking if they equal to 0
 int count_empty(int board[MAX_N][MAX_N], int n){
 	int sum=0;
@@ -24,6 +25,7 @@ int count_empty(int board[MAX_N][MAX_N], int n){
 	}
 	return sum;
 }
+
 
 //stores the maximum value of any tile by iterating over them and comparing them to the previous set max value
 int max_tile(int board[MAX_N][MAX_N], int n){
@@ -40,6 +42,7 @@ int max_tile(int board[MAX_N][MAX_N], int n){
 	return max;
 }
 
+
 //copies every single tile from the source array to the destination array by iterating through each tile
 void copy_board(int dst[MAX_N][MAX_N], int src[MAX_N][MAX_N], int n){
 	int i;
@@ -50,6 +53,7 @@ void copy_board(int dst[MAX_N][MAX_N], int src[MAX_N][MAX_N], int n){
 		}
 	}
 }
+
 
 //adds a random tile (either 2 or 4 depending on chance) to an empty spot on the board
 int add_random_tile(int board[MAX_N][MAX_N], int n){
@@ -78,6 +82,7 @@ int add_random_tile(int board[MAX_N][MAX_N], int n){
 	}
 	return 0;
 }
+
 
 //makes every cell be equal to 0 in the board, then adds 2 random tiles using the add_random_tile function twice
 void init_board(int board[MAX_N][MAX_N], int n){
@@ -130,32 +135,36 @@ int slide_row_left(int row[], int n){
 }
 
 
-
-
 //flips every cell on every row from left to right
 void reverse_rows(int board[MAX_N][MAX_N], int n){
 	int i;
 	int j;
 	int right;
-	int temp;
+	int temporary;
 	for (i=0; i<n; i++){
 		for (j=0; j<n/2; j++){ //flips every cell starting from the most left with the most right until the halfway point so as to not flip every cell to the same starting position
 			right = n-(j+1);
-			temp = board[i][j];
+			temporary = board[i][j];
 			board[i][j] = board[i][right];
-			board[i][right] = temp;
+			board[i][right] = temporary;
 		}
 	}
 }
 
 
-
-
-
-
 //changes every row into a column, and vice versa
-//void transpose(int board[MAX_N][MAX_N], int n){
-
+void transpose(int board[MAX_N][MAX_N], int n){
+	int i;
+	int j;
+	int temporary;
+	for (i=0; i<n; i++){
+		for (j=i+1;j <n; j++){ //starts off with j=i+1 so that j>i always and each row and column pair is only swapped once
+			temporary = board[i][j];
+			board[i][j] = board[j][i];
+			board[j][i] = temporary;
+		}
+	}
+}
 
 
 void temporary_board_print(int board[MAX_N][MAX_N], int n){
@@ -168,6 +177,7 @@ void temporary_board_print(int board[MAX_N][MAX_N], int n){
                 printf("\n");
         }
 }
+
 
 int main(){
 	int board[MAX_N][MAX_N] = {0};
@@ -190,6 +200,14 @@ int main(){
 		reverse_rows(board,n);
 	}
 	printf("New score is: %d\n",score);
-	temporary_board_print(board,n);
+	int test_board[MAX_N][MAX_N] = {
+   	 {2, 4, 8, 16},
+   	 {0, 2, 4, 0},
+   	 {0, 0, 2, 0},
+ 	 {0, 0, 0, 4}
+	};
+	temporary_board_print(test_board,n);
+	transpose(test_board,n);
+	temporary_board_print(test_board,n);
 	return 0;
 }
