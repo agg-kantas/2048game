@@ -129,6 +129,35 @@ int slide_row_left(int row[], int n){
 	return score;
 }
 
+
+
+
+//flips every cell on every row from left to right
+void reverse_rows(int board[MAX_N][MAX_N], int n){
+	int i;
+	int j;
+	int right;
+	int temp;
+	for (i=0; i<n; i++){
+		for (j=0; j<n/2; j++){ //flips every cell starting from the most left with the most right until the halfway point so as to not flip every cell to the same starting position
+			right = n-(j+1);
+			temp = board[i][j];
+			board[i][j] = board[i][right];
+			board[i][right] = temp;
+		}
+	}
+}
+
+
+
+
+
+
+//changes every row into a column, and vice versa
+//void transpose(int board[MAX_N][MAX_N], int n){
+
+
+
 void temporary_board_print(int board[MAX_N][MAX_N], int n){
 	int i;
 	int j;
@@ -140,11 +169,10 @@ void temporary_board_print(int board[MAX_N][MAX_N], int n){
         }
 }
 
-int main() {
+int main(){
 	int board[MAX_N][MAX_N] = {0};
 	int n=DEFAULT_N;
 	srand(time(NULL));
-	init_board(board,n);
 	int random_tile = add_random_tile(board,n);
 	printf("The random tile that was added is: %d\n",random_tile);
 	int empty = count_empty(board,n);
@@ -153,12 +181,15 @@ int main() {
 	printf("The maximum value of any cell in the board is: %d\n",max);
 	int i;
 	int score=0;
-	//temporary board check
+	//temporary board check;
+	init_board(board,n);
 	temporary_board_print(board,n);
 	for (i=0; i<n; i++){
+		reverse_rows(board,n);
 		score = score+slide_row_left(board[i],n);
+		reverse_rows(board,n);
 	}
 	printf("New score is: %d\n",score);
-	temporary_board_print(board,n); //check if the slide function worked
+	temporary_board_print(board,n);
 	return 0;
 }
